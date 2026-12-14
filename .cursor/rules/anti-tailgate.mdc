@@ -1,0 +1,17 @@
+---
+description: Use the Anti-Tailgate CLI when the user suspects Tailgate/EtherHiding malware, a poisoned git repository, suspicious editor auto-tasks, or hidden JavaScript payloads. Also covers requests to check or clean a repo for malware.
+globs: **/*
+alwaysApply: false
+---
+
+# Anti-Tailgate
+
+The canonical contract is in `AGENTS.md` at the repository root. Follow it exactly:
+
+1. Scan first, read-only: `python3 anti_tailgate.py scan <path>`. Report findings, change nothing.
+2. List affected repositories: `python3 anti_tailgate.py repos <parent>`. Show remote URLs and bad PR refs.
+3. Do **not** use `--apply`, `--delete` or `--yes` without explicit user approval.
+4. After an approved change: `python3 anti_tailgate.py verify <path>`.
+5. Always relay the NEXT STEPS block. Never rotate credentials or rewrite repos you do not own from this session.
+
+Exit codes: 0 clean, 1 findings, 2 error. `--json` prints one JSON object. On Windows use `python` if `python3` is unavailable.
