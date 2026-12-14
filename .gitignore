@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.anti-tailgate-quarantine/
+.pytest_cache/
+
+# The real infected sample is kept locally for analysis but is not published.
+malware/
